@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''
+Joins the pack's server once per launch, after the title screen has loaded, and can skip AutoModpack's
+unverified JAR warning for that one server. Reads automodpack/.private/p51autojoin.txt. Client only.
+'''
+
+[[mixins]]
+config = "p51autojoin.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "CLIENT"
+
+# The warning bypass targets AutoModpack 4.0.6 internals: re-check it before widening this range.
+[[dependencies.${mod_id}]]
+modId = "automodpack_mod"
+type = "optional"
+versionRange = "[4.0.6]"
+ordering = "AFTER"
+side = "CLIENT"

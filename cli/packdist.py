@@ -6,7 +6,7 @@ Outputs a Prism Launcher instance zip and a Modrinth .mrpack that contain only:
   - AutoModpack (downloaded from Modrinth, sha512-checked),
   - the server's AutoModpack certificate fingerprint, pre-trusted,
   - a server-list entry,
-  - optionally an auto-join mod jar, an options.txt, an icon and extra files.
+  - optionally an auto-join mod jar and its trust file, an options.txt, an icon and extra files.
 Everything else (the actual pack) is downloaded by AutoModpack on first join.
 
 Standard library only. Python 3.9+.
@@ -112,6 +112,26 @@ def fetch_verified(url, sha512, cache_dir):
     return data
 
 
+# ---------------------------------------------------------------- p51autojoin trust file
+
+# Next to AutoModpack's known hosts. The NeoForge p51autojoin mod makes it read-only on first launch, so a
+# server can never rewrite it through AutoModpack.
+AUTOJOIN_FILE = "automodpack/.private/p51autojoin.txt"
+
+
+def autojoin_txt(cfg, fingerprint):
+    aj, srv = cfg["autojoin"] or {}, cfg["server"]
+    skip = bool(aj.get("skip_unverified_jar_warning", False))
+    return (
+        "# p51autojoin: joins this server once per launch and, if asked, skips AutoModpack's unverified JAR\n"
+        "# warning for the server pinned to this fingerprint. Comes only from the install package.\n"
+        f"name={srv.get('name', cfg['name'])}\n"
+        f"address={srv['address']}\n"
+        f"fingerprint={fingerprint}\n"
+        f"skip_unverified_jar_warning={'true' if skip else 'false'}\n"
+    ).encode()
+
+
 # ---------------------------------------------------------------- launcher metadata
 
 def lwjgl_for(mc):
@@ -209,6 +229,8 @@ def build(config_path):
         data = open(rel(jar), "rb").read()
         extra_mods.append((os.path.basename(jar), data))
         mc_files.append(("mods/" + os.path.basename(jar), data))
+    if "autojoin" in cfg:
+        mc_files.append((AUTOJOIN_FILE, autojoin_txt(cfg, fp)))
     if cfg.get("options_txt"):
         mc_files.append(("options.txt", open(rel(cfg["options_txt"]), "rb").read()))
     for src, dst in (cfg.get("extra_files") or {}).items():

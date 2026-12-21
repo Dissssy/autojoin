@@ -10,3 +10,6 @@ mod/.home/
 mod/run/
 examples/options.txt
 examples/icon.png
+mod-neoforge/build/
+mod-neoforge/.gradle/
+mod-neoforge/run/
