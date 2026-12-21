@@ -1,0 +1,12 @@
+dist/
+.cache/
+*.zip
+*.mrpack
+__pycache__/
+mod/build/
+mod/.gradle/
+mod/.gradle-home/
+mod/.home/
+mod/run/
+examples/options.txt
+examples/icon.png

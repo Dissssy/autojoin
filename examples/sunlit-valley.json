@@ -1,0 +1,32 @@
+{
+  "_comment": "Sunlit Valley's config. options.txt (the pack's configureddefaults/options.txt) and icon.png (the Modrinth pack icon) are not in the repo; put them next to this file.",
+  "name": "Society: Sunlit Valley",
+  "slug": "Sunlit-Valley",
+  "minecraft": "1.20.1",
+  "loader": "forge",
+  "loader_version": "47.4.0",
+  "server": {
+    "name": "Society: Sunlit Valley",
+    "address": "society-sv.p51.nl:25572"
+  },
+  "automodpack": {
+    "version": "4.0.7",
+    "host": "society-sv.p51.nl",
+    "fingerprint": "60d1cbdfd3907e3c7bd9e50e21194fa6ba70b3b6ba58a614cdfe9906b676467c"
+  },
+  "extra_mods": [
+    "../mod/build/libs/p51autojoin-1.1.0.jar"
+  ],
+  "extra_files": {
+    "sunlit-p51autojoin.txt": "config/p51autojoin.txt"
+  },
+  "options_txt": "options.txt",
+  "icon": "icon.png",
+  "prism": {
+    "folder": "Sunlit Valley",
+    "min_memory_mb": 2048,
+    "max_memory_mb": 8192,
+    "notes": "First launch downloads the pack and restarts once; after that it joins the server by itself."
+  },
+  "output_dir": "dist"
+}
