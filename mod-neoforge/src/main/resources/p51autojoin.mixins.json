@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "nl.p51.autojoin.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "nl.p51.autojoin.mixin.MixinPlugin",
+  "client": [
+    "AutoModpackScreensMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
