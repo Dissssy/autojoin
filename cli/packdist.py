@@ -171,6 +171,9 @@ def instance_cfg(cfg, icon_key):
     lines = ["[General]", "ConfigVersion=1.2", "InstanceType=OneSix", f"name={cfg['name']}"]
     if icon_key:
         lines.append(f"iconKey={icon_key}")
+    if p.get("jvm_args"):
+        # Read by Java before any mod loads, so only the launcher can carry them.
+        lines += ["OverrideJavaArgs=true", f"JvmArgs={p['jvm_args']}"]
     if p.get("max_memory_mb"):
         lines += ["OverrideMemory=true", f"MinMemAlloc={p.get('min_memory_mb', 1024)}", f"MaxMemAlloc={p['max_memory_mb']}"]
     if p.get("join_on_launch"):

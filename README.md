@@ -42,6 +42,7 @@ Config keys (paths are relative to the config file):
 | `options_txt` | shipped as `.minecraft/options.txt`; use the pack's own preset so fresh installs get its keybinds and skip the narrator screen (`onboardAccessibility:false`) |
 | `icon` | PNG used as the Prism instance icon and the `.mrpack` icon |
 | `prism.folder`, `prism.min_memory_mb`, `prism.max_memory_mb`, `prism.notes` | Prism instance settings |
+| `prism.jvm_args` | JVM arguments for the instance, e.g. `-XX:+UseZGC -XX:+ZGenerational` (Distant Horizons asks for a concurrent collector). Prism only; a `.mrpack` can't carry them |
 | `prism.join_on_launch` | use Prism's join-on-launch instead of the mod (not recommended for big packs) |
 | `prism.lwjgl` | override the LWJGL version Prism needs (mapped automatically for 1.18–1.21) |
 | `output_dir`, `cache_dir` | where outputs and downloaded jars go |
