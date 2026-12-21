@@ -98,6 +98,9 @@ skip_unverified_jar_warning=true
 
 - **Join**: as the Forge mod, once per launch after the title screen, with the same stall retries. A blank `address`
   turns joining off.
+- **Certificate check**: when AutoModpack asks the player to confirm a server certificate whose fingerprint is
+  `fingerprint`, the mod confirms it for them, and AutoModpack adds it to its known hosts as usual. This works whatever
+  host name AutoModpack files the server under, which packdist's pre-filled known hosts entry has to guess.
 - **Unverified JAR warning**: AutoModpack warns before every update that brings a jar it can't find on Modrinth or
   CurseForge, which is every build of a pack's own mods. With `skip_unverified_jar_warning=true`, the mod starts
   such an update straight away when the player's AutoModpack known hosts pin the update's host to `fingerprint`.

@@ -27,4 +27,18 @@ public abstract class AutoModpackScreensMixin {
             Util.backgroundExecutor().execute(() -> modpackUpdater.startUpdate(toUpdate));
         }
     }
+
+    /**
+     * AutoModpack asks the player to confirm a server's certificate fingerprint the first time it meets the
+     * server, keyed by whatever host name the connection ends up with. When the certificate is the one the
+     * trust file pins, confirm it the way the screen's Verify button does; AutoModpack then saves it to its
+     * known hosts itself, under its own key.
+     */
+    @Inject(method = "validation", at = @At("HEAD"), cancellable = true)
+    private static void p51autojoin$trustPinnedCertificate(Object parent, Object fingerprint, Object validated, Object canceled, CallbackInfo ci) {
+        if (fingerprint instanceof String print && validated instanceof Runnable confirm && AutoModpackHooks.pins(print)) {
+            ci.cancel();
+            confirm.run();
+        }
+    }
 }

@@ -19,6 +19,15 @@ public final class AutoModpackHooks {
         return config != null && config.installedModpacks != null && !config.installedModpacks.isEmpty();
     }
 
+    /** Whether the trust file pins this certificate fingerprint, so AutoModpack needn't ask the player to check it. */
+    public static boolean pins(String fingerprint) {
+        Settings settings = Settings.current;
+        boolean pinned = settings != null && !settings.fingerprint().isEmpty()
+                && settings.fingerprint().equalsIgnoreCase(fingerprint.trim());
+        if (pinned) LOG.info("[p51autojoin] Trusting the pinned AutoModpack certificate {}", settings.fingerprint());
+        return pinned;
+    }
+
     /**
      * True when the trust file asks to skip the warning and the player's AutoModpack known hosts pin the host
      * this update downloads from to the trust file's fingerprint. AutoModpack only downloads from a host whose
